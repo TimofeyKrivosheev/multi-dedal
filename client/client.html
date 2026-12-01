@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Multi-Dedal</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="joinOverlay" class="overlay">
+    <div class="card">
+      <h1>Multi-Dedal</h1>
+      <p>Введите имя для входа</p>
+      <input id="nameInput" placeholder="Ваше имя" maxlength="40" />
+      <button id="joinBtn">Войти</button>
+      <p id="joinError" style="color:#dc2626;font-size:13px;min-height:18px"></p>
+    </div>
+  </div>
+
+  <div id="app" style="display: none">
+    <header class="toolbar">
+      <div class="toolbar-left"><span id="whoAmI"></span></div>
+      <div class="toolbar-right">
+        <button id="exportBtn">⬇ PNG</button>
+        <button id="undoBtn">↶</button>
+        <button id="redoBtn">↷</button>
+      </div>
+    </header>
+
+    <div id="hostPanel" class="host-panel" style="display: none">
+      <select id="groupSelect"></select>
+      <button id="clearBtn">Очистить группу</button>
+      <button id="transferBtn">Передать хост</button>
+    </div>
+
+    <div class="tools-bar">
+      <button data-tool="brush" class="tool-btn active" title="Кисть (B)">✏️</button>
+      <button data-tool="eraser" class="tool-btn" title="Ластик (E)">🧽</button>
+      <button data-tool="line" class="tool-btn" title="Линия (L)">／</button>
+      <button data-tool="rect" class="tool-btn" title="Прямоугольник">▭</button>
+      <button data-tool="ellipse" class="tool-btn" title="Эллипс">◯</button>
+      <button data-tool="triangleIso" class="tool-btn" title="Треугольник">△</button>
+      <button data-tool="triangleRight" class="tool-btn" title="Прямоугольный треугольник">◺</button>
+      <button data-tool="semicircle" class="tool-btn" title="Полукруг">◓</button>
+      <button data-tool="fill" class="tool-btn" title="Заливка">🟨</button>
+      <button data-tool="text" class="tool-btn" title="Текст">T</button>
+      <button data-tool="select" class="tool-btn" title="Выделение">⬚</button>
+      <button id="insertImageBtn" class="tool-btn" title="Вставить изображение">🖼</button>
+      <button id="insertTableBtn" class="tool-btn" title="Вставить таблицу">⊞</button>
+      <input type="file" id="imageInput" accept="image/*" style="display: none" />
+
+      <span class="tools-sep"></span>
+      <label class="tools-label">Цвет <input type="color" id="colorPicker" value="#1a1a1a" /></label>
+      <label class="tools-label">Фон <input type="color" id="bgPicker" value="#ffffff" /></label>
+      <label class="tools-label">Толщ. <input type="range" id="widthSlider" min="1" max="40" value="3" /><span id="widthLabel">3px</span></label>
+      <label class="tools-label">Прозр. <input type="range" id="opacitySlider" min="10" max="100" value="100" /><span id="opacityLabel">100%</span></label>
+      <label class="tools-label"><input type="checkbox" id="dashCheck" /> Пунктир</label>
+      <label class="tools-label"><input type="checkbox" id="fillCheck" /> Заливка</label>
+      <label class="tools-label"><input type="checkbox" id="sketchCheck" /> Sketch</label>
+
+      <span class="tools-sep"></span>
+      <label class="tools-label">Шрифт
+        <select id="fontFamily">
+          <option value="system-ui, sans-serif">System</option>
+          <option value="Arial, sans-serif">Arial</option>
+          <option value="Georgia, serif">Georgia</option>
+          <option value="'Courier New', monospace">Courier</option>
+        </select>
+      </label>
+      <label class="tools-label">Размер <input type="number" id="fontSize" min="8" max="120" value="20" /></label>
+      <label class="tools-label"><input type="checkbox" id="boldCheck" /><b>B</b></label>
+      <label class="tools-label"><input type="checkbox" id="italicCheck" /><i>I</i></label>
+      <label class="tools-label"><input type="checkbox" id="underlineCheck" /><u>U</u></label>
+
+      <span class="tools-sep"></span>
+      <label class="tools-label">Начало
+        <select id="lineHead"><option value="none">—</option><option value="arrow">→</option><option value="circle">●</option><option value="square">■</option></select>
+      </label>
+      <label class="tools-label">Конец
+        <select id="lineTail"><option value="none">—</option><option value="arrow">→</option><option value="circle">●</option><option value="square">■</option></select>
+      </label>
+
+      <span class="tools-sep"></span>
+      <button id="dupBtn" title="Дублировать">⧉</button>
+      <button id="delBtn" title="Удалить">🗑</button>
+      <button id="frontBtn" title="На передний">⬆</button>
+      <button id="backBtn" title="На задний">⬇</button>
+    </div>
+
+    <aside class="sidebar">
+      <h3>Участники</h3>
+      <ul id="clientsList"></ul>
+    </aside>
+
+    <main class="canvas-wrap">
+      <canvas id="canvas"></canvas>
+      <div id="pagesBar" class="pages-bar"></div>
+      <div class="zoom-controls">
+        <button id="zoomOut">−</button>
+        <span id="zoomLevel">100%</span>
+        <button id="zoomIn">+</button>
+        <button id="zoomReset">⟲</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+  <script src="/client.js"></script>
+</body>
+</html>
